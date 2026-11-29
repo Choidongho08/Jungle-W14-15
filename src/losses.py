@@ -80,4 +80,13 @@ class SoftmaxWithLoss:
         검증: dx의 전체 합은 0에 가까워야 합니다. 왜 그런지 설명할 수 있어야 합니다.
         """
         # TODO: 위 1~3 순서대로 구현하세요.
-        raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")
+        # self.y_prob -  모델 예측한 확률
+        dx = self.y_prob.copy()
+        # batch 크기 확인
+        b = dx.shape[0]
+        # 정답 클래스 위치에서 1뺌
+        dx[np.arange(b), self.y_true] -= 1
+        # batch 평균구하는 것
+        dx /= b
+        # 이전 층으로 가중치 전달
+        return dx
