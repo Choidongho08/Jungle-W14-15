@@ -36,7 +36,7 @@ class SoftmaxWithLoss:
             batch 평균 cross entropy 손실 (스칼라)
 
         구현 순서:
-            1) 수치 안정성을 위해 각 행에서 그 행의 최댓값을 뺍니다.
+            1) 수치 안정성을 위해 각 행에서 그 행의 최댓값을 뺍니다.    
                (그래도 softmax 결과는 수학적으로 동일합니다. 왜 그런지 생각해 보세요.)
             2) exp를 취하고 행 방향 합으로 나눠 확률을 만듭니다. 각 행의 합은 1이 됩니다.
             3) 확률을 self.y_prob에, 정답을 self.y_true에 저장합니다. backward에서 씁니다.
@@ -80,4 +80,9 @@ class SoftmaxWithLoss:
         검증: dx의 전체 합은 0에 가까워야 합니다. 왜 그런지 설명할 수 있어야 합니다.
         """
         # TODO: 위 1~3 순서대로 구현하세요.
-        raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")
+        prop = self.y_prob.copy()
+        prop[np.arange(prop.shape[0]), self.y_true] -= 1
+        prop /= prop.shape[0]
+        #prop.shape[0]이 행 개수인건가?
+
+        return prop
